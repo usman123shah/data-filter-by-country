@@ -1,0 +1,277 @@
+{
+  "name": "6)My Costumer Data (Final part)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        16
+      ],
+      "id": "d2664894-deca-41ad-8e57-883cc8d1ba45",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "getAllPeople"
+      },
+      "type": "n8n-nodes-base.n8nTrainingCustomerDatastore",
+      "typeVersion": 1,
+      "position": [
+        -272,
+        16
+      ],
+      "id": "e6ef85a7-52f6-424c-b800-7acba559b393",
+      "name": "Customer Datastore (n8n training)"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1luX9sRVZdOWTORirX15GGn2AIC6dKsbsKt60QmGLL7Q",
+          "mode": "list",
+          "cachedResultName": "Untitled spreadsheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1luX9sRVZdOWTORirX15GGn2AIC6dKsbsKt60QmGLL7Q/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1luX9sRVZdOWTORirX15GGn2AIC6dKsbsKt60QmGLL7Q/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -64,
+        16
+      ],
+      "id": "e88208a1-0074-4369-a665-6c149c1ae8b6",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "l0xIwJmxsgUToZTt",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "02b958da-1fce-40aa-9f4f-da9d0f65b1bc",
+              "name": "First name",
+              "value": "={{ $json.first_name }}",
+              "type": "string"
+            },
+            {
+              "id": "3b494f06-22c6-42a6-a9b1-b22c3bd8acf6",
+              "name": "Email",
+              "value": "={{ $json.email }}",
+              "type": "string"
+            },
+            {
+              "id": "fb235a27-633b-44cb-b5af-d66aa38a5ddc",
+              "name": "Phone no.",
+              "value": "={{ $json['Phone no.'] }}",
+              "type": "string"
+            },
+            {
+              "id": "c55dbeac-b085-49a4-bd06-40450e25640d",
+              "name": "Country",
+              "value": "={{ $json.Country }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        144,
+        16
+      ],
+      "id": "faaf0374-a6b3-4434-a7cb-ed51c8b46c2f",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "652ab773-bf3e-4e5a-98ab-920fa94d5f63",
+              "leftValue": "={{ $json.Country }}",
+              "rightValue": "China",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        352,
+        16
+      ],
+      "id": "34bd3642-b78d-4e78-af3b-cdf021da3bdb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "42597fc7-e8fd-4268-b25f-87c9fb2cfa42",
+              "name": "First name",
+              "value": "={{ $json['First name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b945cc4a-c6d9-4c14-b2a3-abd010b66ca0",
+              "name": "Phone no",
+              "value": "={{ $json['Phone no'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        -80
+      ],
+      "id": "6eb2698f-b268-4f88-821b-ee21cc3b5545",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "351acd4d-2b6a-45e5-9e93-7014b488acaa",
+              "name": "First name",
+              "value": "={{ $json['First name'] }}",
+              "type": "string"
+            },
+            {
+              "id": "a18ec71a-69f0-4db3-af1a-9d9d396f7897",
+              "name": "Phone no",
+              "value": "={{ $json['Phone no'] }}",
+              "type": "string"
+            },
+            {
+              "id": "943d8b3b-8f6e-4110-8aa0-f32d5713fd51",
+              "name": "Country",
+              "value": "={{ $json.Country }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        560,
+        112
+      ],
+      "id": "4badaea1-1470-45eb-9c70-51e8d9caf7df",
+      "name": "Edit Fields2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Customer Datastore (n8n training)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Customer Datastore (n8n training)": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "ab889c92-f8f5-4131-a652-d6da560ed49c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "86fbe0ede490e7e7e5bde70ab639d864a992bb0667ddd37dd754753e4dfe7d3d"
+  },
+  "id": "T7emLn4DyP3h44pt",
+  "tags": []
+}
